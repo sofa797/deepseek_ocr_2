@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  deepseek-ocr2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deepseek-ocr2
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+      - OUTPUT_PATH=/app/outputs
+      - INPUT_PATH=/app/uploads
+    volumes:
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+    ports:
+      - "8000:8000"
+    stdin_open: true
+    tty: true
